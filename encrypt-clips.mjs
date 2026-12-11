@@ -17,7 +17,7 @@ for (const [src, out, kind] of jobs) {
     .map((s) => ({ slug: s.slug, title: s.title, items: s[kind] }))
     .filter((s) => s.items.length);
   const payload = JSON.stringify({ kind, songs });
-  const salt = Buffer.from('6b6168726162612d617263686976652d73616c742121', 'hex'); // fixed so a rebuild keeps existing unlocks working
+  const salt = Buffer.from('6b6168726162616172636869766573616c74', 'hex'); // fixed so a rebuild keeps existing unlocks working
   const iv = crypto.randomBytes(12);
   const key = crypto.pbkdf2Sync(password, salt, 200000, 32, 'sha256');
   const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
