@@ -12,14 +12,14 @@ PER_PAGE = 12
 def ar(n):
     return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
-def card(c):
+def card(c, earlier=False):
     thumb = f"thumbs/{html.escape(c['thumb'])}" if c.get('thumb') else ''
     poster = f' poster="{thumb}"' if thumb else ''
     img = (f'<img src="{thumb}" alt="لقطة {html.escape(c["shot"])}" loading="lazy" decoding="async">' if thumb else '<span class="ph"></span>')
     play = (f'<button class="play" data-src="{html.escape(c["asset"])}"{poster}>شغّل هنا</button>' if c.get('asset') else '')
     return f"""<figure class="clip" data-shot="{html.escape(c['shot'])}">
   <div class="shot">{img}<span class="num">لقطة {html.escape(c['shot'])}</span><video class="v" preload="none" playsinline controls hidden{poster}></video></div>
-  <figcaption><b>{html.escape(c['state'])}</b>{play}<span class="fn">{html.escape(c['file'])}</span></figcaption>
+  <figcaption><b>{html.escape(c['state'])}</b>{'<span class="earlier">نسخة أقدم من نفس اللقطة، المعتمدة على صفحة المستخدمة</span>' if earlier else ''}{play}<span class="fn">{html.escape(c['file'])}</span></figcaption>
 </figure>"""
 
 def page(title, lede, songs, kind, other):
@@ -28,7 +28,8 @@ def page(title, lede, songs, kind, other):
         items = s[kind]
         if not items:
             continue
-        cards = '\n'.join(card(c) for c in items)
+        used_shots = {x['shot'] for x in s['used']}
+        cards = '\n'.join(card(c, earlier=(kind == 'unused' and c['shot'] in used_shots)) for c in items)
         sections.append(f"""<section class="song" data-song="{html.escape(s['slug'])}">
 <h2>{html.escape(s['title'])}</h2><p class="meta">{ar(len(items))} مقطع</p>
 <div class="grid">{cards}</div>
@@ -55,6 +56,7 @@ figcaption{{padding:8px 9px;font-size:11.5px;color:#cfc7c0;display:flex;flex-dir
 figcaption b{{font-weight:600;color:#f4efea;font-size:12px}}
 button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cursor:pointer;font:inherit;padding:3px 10px;border-radius:3px;font-size:11px}}
 .fn{{color:#6f6862;font-size:10px;word-break:break-all}}
+.earlier{{color:#8f8880;font-size:10.5px;line-height:1.5}}
 .pager{{display:flex;gap:12px;align-items:center;justify-content:center;margin:14px 0 0;font-size:12px}}
 .pager button{{background:none;border:1px solid rgba(244,239,234,.3);color:#f4efea;border-radius:3px;padding:4px 12px;font:inherit;cursor:pointer}}
 .empty{{color:#8f8880;font-size:12.5px}}
