@@ -188,7 +188,7 @@ button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cur
           try {{ localStorage.setItem(STORE, b); }} catch (e) {{}}
         }});
       }});
-    }}).catch(function () {{ err.textContent = 'كلمة السر مش صح.'; }});
+    }}).catch(function (e) {{ console.error('unlock failed', e && e.message); err.textContent = 'كلمة السر مش صح.'; }});
   }});
 }})();
 </script>
