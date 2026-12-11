@@ -138,3 +138,6 @@ body{color:var(--arw-ink);font-family:'ArchiveText',sans-serif;-webkit-font-smoo
 .arw-nav a.on{color:var(--arw-ink);box-shadow:inset 0 -1px 0 var(--arw-accent)}
 .arw-mark{color:var(--arw-ink);text-decoration:none}
 @media(min-width:768px){.arw-tiles{grid-template-columns:1fr}}
+
+.arw-video-poster video.arw-player{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.arw-video-poster{background:#000}
