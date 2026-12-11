@@ -174,7 +174,7 @@ button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cur
   try {{ stored = localStorage.getItem(STORE); }} catch (e) {{}}
   if (stored) {{
     keyFromB64(stored).then(function (k) {{ return unlock(k); }})
-      .catch(function () {{ try {{ localStorage.removeItem(STORE); }} catch (e) {{}} }});
+      .catch(function (e) {{ console.error('remembered unlock failed', e && e.message); }});
   }}
 
   document.getElementById('f').addEventListener('submit', function (e) {{

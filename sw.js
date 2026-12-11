@@ -1,4 +1,4 @@
-const CACHE = 'kahraba-v2';
+const CACHE = 'kahraba-v3';
 const CORE = ['./', './index.html', './videos.html', './offline.html', './assets/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -9,6 +9,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // the locked archive manages its own caching; keep the service worker out of it
+  if (new URL(req.url).pathname.indexOf('/a/') === 0) return;
   // Pages and anything HTML: always try the network first, so a fix goes live.
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(
