@@ -69,6 +69,7 @@ function ar(n) {{ return String(n).replace(/[0-9]/g, function (d) {{ return '٠�
 function stopCurrent() {{
   if (!current) return;
   try {{ current.video.pause(); }} catch (e) {{}}
+  current.video.pause();
   current.video.removeAttribute('src');
   current.video.load();
   current.video.hidden = true;
@@ -90,7 +91,7 @@ document.addEventListener('click', function (e) {{
   video.src = btn.dataset.src;
   btn.textContent = 'اقفل';
   current = {{ video: video, img: img, btn: btn }};
-  video.play().catch(function () {{}});
+  // no autoplay: the clip waits for him to press play on the player itself
 }});
 // pagination: at most 12 cards per page on a phone
 document.querySelectorAll('section.song').forEach(function (section) {{
