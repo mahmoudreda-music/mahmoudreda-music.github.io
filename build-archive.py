@@ -4,7 +4,7 @@ Content lives encrypted in data/*.bin (made by encrypt-clips.mjs); the page hold
 cards, stills or file names until the password unlocks it in the browser.
 Change the password in ONE place: ARCHIVE_PASSWORD when running encrypt-clips.mjs,
 then rerun both scripts."""
-import pathlib
+import pathlib, time
 
 TOKEN = 'k7m2x9q4t6v8b3n1'
 OUT = pathlib.Path('/downloads/archive-static/a') / TOKEN
@@ -52,6 +52,7 @@ button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cur
 <script>
 (function () {{
   var KIND = '{kind}';
+  var VERSION = '{version}';
   var STORE = 'kh_arch_key';
   var SALT = Uint8Array.from('6b6168726162616172636869766573616c74'.match(/../g).map(function (h) {{ return parseInt(h, 16); }}));
   var gate = document.getElementById('gate');
@@ -161,7 +162,7 @@ button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cur
   }}
 
   function unlock(key) {{
-    return fetch('data/' + KIND + '.bin', {{ cache: 'no-store' }})
+    return fetch('data/' + KIND + '.bin?v=' + VERSION, {{ cache: 'no-store' }})
       .then(function (r) {{ return r.arrayBuffer(); }})
       .then(function (buf) {{ return decryptWith(key, buf); }})
       .then(function (plain) {{ render(JSON.parse(new TextDecoder().decode(plain))); return true; }});
@@ -193,9 +194,10 @@ button.play{{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;cur
 </script>
 </body></html>"""
 
+version = str(int(time.time()))
 for kind, title, lede, used_on, unused_on, fname in [
     ('used', 'المقاطع المستخدمة', 'كل مقطع اتولّد ودخل في الفيديو النهائي، بالأغنية ورقم اللقطة وحالتها.', 'on', '', 'index.html'),
     ('unused', 'المقاطع اللي مااتستخدمتش', 'كل مقطع اتولّد وماوصلش للفيديو النهائي، بالأغنية ورقم اللقطة وحالتها.', '', 'on', 'unused.html'),
 ]:
-    (OUT / fname).write_text(PAGE.format(title=title, lede=lede, kind=kind, used_on=used_on, unused_on=unused_on), encoding='utf-8')
+    (OUT / fname).write_text(PAGE.format(title=title, lede=lede, kind=kind, used_on=used_on, unused_on=unused_on, version=version), encoding='utf-8')
     print('wrote', OUT / fname)
