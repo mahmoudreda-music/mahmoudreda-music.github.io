@@ -67,7 +67,8 @@ button.play{align-self:flex-start;color:#0b0b0c;background:#f4efea;border:0;curs
       });
   }
   function decryptWith(key, buf) {
-    var iv = buf.slice(16, 28), tag = buf.slice(28, 44), ct = buf.slice(44);
+    var sl = SALT.length;
+    var iv = buf.slice(sl, sl + 12), tag = buf.slice(sl + 12, sl + 28), ct = buf.slice(sl + 28);
     var packed = new Uint8Array(ct.length + tag.length);
     packed.set(ct, 0); packed.set(tag, ct.length);
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, packed);
