@@ -1,0 +1,60 @@
+@page{size:1280px 1811px;margin:0}
+html,body{background:#0b0b0c !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+body{width:1280px;margin:0;font-family:'ArchiveText',sans-serif;color:#f4efea}
+.pp{width:1280px;height:1811px;overflow:hidden;position:relative;break-after:page;page-break-after:always;background:#0b0b0c}
+.pp:last-child{break-after:auto;page-break-after:auto}
+.arw-nav{display:none}
+/* forced desktop layout */
+.arw-hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch;border-bottom:0}
+.arw-hero-media{grid-column:2;grid-row:1;aspect-ratio:auto;min-height:0;height:900px}
+.arw-hero-body{grid-column:1;grid-row:1;align-self:center;margin:0;padding:64px 8px 64px 56px}
+.arw-section{padding:48px 56px 8px}
+.arw-grid{grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.arw-tiles{grid-template-columns:1fr 1fr;margin:40px 56px 0}
+.arw-tile{padding:26px 24px}
+.arw-song-hero{aspect-ratio:auto;max-height:none;display:grid;grid-template-columns:420px minmax(0,1fr);min-height:0;border-bottom:1px solid rgba(244,239,234,.14)}
+.arw-song-hero::after{display:none}
+.arw-song-hero img{position:relative;inset:auto;grid-column:2;grid-row:1;height:420px;min-height:0;max-height:420px;object-position:50% 32%}
+.arw-song-hero-in{position:relative;inset:auto;grid-column:1;grid-row:1;align-self:center;padding:0 48px;max-width:600px;justify-self:start}
+.arw-song-hero h1{font-size:46px}
+.arw-concept{padding:30px 56px 0;font-size:20px;max-width:34ch}
+.arw-facts{grid-template-columns:repeat(4,1fr);margin:24px 56px 0}
+.arw-block{padding:26px 56px 0}
+.arw-video{grid-template-columns:260px 1fr;gap:26px;align-items:start}
+.arw-video-poster{aspect-ratio:auto;height:300px}
+.arw-stills{grid-template-columns:repeat(3,1fr);gap:12px}
+.arw-stills img{aspect-ratio:auto;height:230px;object-fit:cover}
+.arw-pager{margin-top:30px}
+.arw-pager-item{padding:20px 56px}
+.arw-page-head{padding:44px 56px 0}
+.arw-vlist{margin:28px 56px 0}
+.arw-vlist li{grid-template-columns:88px 1fr auto;gap:20px;padding:12px 0}
+.arw-vrow-thumb{width:88px}
+.arw-footnote{margin:30px 56px 0;padding-bottom:16px}
+.pp-cover .arw-hero-media{height:1200px}
+.pp-cover .arw-hero-body{padding:80px 8px 80px 72px}
+.pp-cover .arw-name{font-size:92px}
+.pp-cover .arw-lede{font-size:18px;max-width:36ch}
+.pp-cover .arw-stats b{font-size:30px}
+.pp-cover .arw-stats span{font-size:13px}
+.pp-index .arw-section{padding:64px 56px 8px}
+.pp-index .arw-grid{gap:34px 24px;margin-top:34px}
+.pp-index .arw-card-title{font-size:19px}
+.pp-index .arw-card-meta{font-size:12px}
+.pp-index .arw-tiles{margin-top:44px}
+.pp .arw-pager span:empty{display:none}
+.pp .arw-song-hero img{height:560px;max-height:560px}
+.pp .arw-song-hero h1{font-size:56px}
+.pp .arw-concept{font-size:24px;padding-top:34px}
+.pp .arw-video-poster{height:380px}
+.pp .arw-stills img{height:300px}
+.pp .arw-block{padding-top:34px}
+.pp .arw-block h2{font-size:22px}
+.pp .arw-facts dd{font-size:15px}
+.pp-cover .arw-hero-media img{object-position:50% 62%}
+.pp-index .arw-tiles{grid-template-columns:1fr}
+.arw-pager>span{display:none}
+.pp .arw-song-hero img{height:620px;max-height:620px}
+.pp .arw-stills img{height:360px}
+.pp .arw-video-poster{height:430px}
+.pp-cover .arw-hero-media img{object-position:50% 100%}
