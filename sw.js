@@ -1,5 +1,5 @@
-const CACHE = 'kahraba-v3';
-const CORE = ['./', './index.html', './videos.html', './offline.html', './assets/style.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'kahraba-v4';
+const CORE = ['./', './index.html', './videos.html', './offline.html', './assets/style.css', './assets/published.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
