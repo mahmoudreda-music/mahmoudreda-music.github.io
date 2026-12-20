@@ -14,7 +14,7 @@ window.KAHRA_SONGS = [
   { slug: "homa-el-sabab", title: "هما السبب", published: false, youtube: "" },
   { slug: "qalouli-nesik", title: "قالولي نسيك", published: false, youtube: "" },
   { slug: "zekrayat", title: "الذكريات", published: false, youtube: "" },
-  { slug: "ana-ashmawy", title: "انا عشماوي", published: true, youtube: "https://www.youtube.com/watch?v=sZUAlPIvEPQ" },
+  { slug: "ana-ashmawy", title: "انا عشماوي", published: false, youtube: "https://www.youtube.com/watch?v=sZUAlPIvEPQ" },
   { slug: "el-wagaa", title: "الوجع", published: false, youtube: "" },
   { slug: "enti-el-qadar", title: "انتي القدر", published: false, youtube: "" },
   { slug: "ana-meen", title: "انا مين", published: false, youtube: "" }
